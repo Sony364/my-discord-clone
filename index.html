@@ -1,69 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Discord Clone v2</title>
+    <title>My Discord Clone</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <style>
-        body { background: #36393f; color: white; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; }
-        .card { background: #2f3136; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.5); text-align: center; width: 80%; max-width: 400px; }
-        button { background: #5865f2; color: white; border: none; padding: 12px 24px; border-radius: 4px; cursor: pointer; font-size: 1rem; font-weight: bold; width: 100%; margin-top: 20px; }
+        body { font-family: sans-serif; background: #36393f; color: white; margin: 0; display: flex; flex-direction: column; height: 100vh; }
+        #auth-container { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; gap: 20px; }
+        #chat-container { display: none; flex-direction: column; height: 100vh; }
+        #messages { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 15px; }
+        .msg { background: #40444b; padding: 12px; border-radius: 8px; max-width: 85%; align-self: flex-start; position: relative; }
+        .msg b { color: #00aff4; display: block; font-size: 0.85em; margin-bottom: 4px; }
+        #input-area { background: #2f3136; padding: 20px; display: flex; gap: 10px; border-top: 1px solid #202225; }
+        input { flex: 1; padding: 12px; border-radius: 5px; border: none; outline: none; background: #40444b; color: white; }
+        button { padding: 10px 20px; background: #5865f2; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
         button:hover { background: #4752c4; }
-        #user-profile { display: none; }
+        h1 { margin: 0; color: white; font-size: 1.5rem; }
     </style>
 </head>
 <body>
 
-    <div class="card" id="login-card">
-        <h1>Welcome Back!</h1>
-        <p>We're so excited to see you again!</p>
-        <button id="loginBtn">Login with Google</button>
+    <div id="auth-container">
+        <h1>Welcome to Discord Clone</h1>
+        <button id="login-btn">Login with Google</button>
     </div>
 
-    <div class="card" id="user-profile">
-        <h1 id="welcome-msg"></h1>
-        <p>You are successfully logged in!</p>
-        <button id="logoutBtn">Logout</button>
+    <div id="chat-container">
+        <div id="messages"></div>
+        <div id="input-area">
+            <input type="text" id="msg-input" placeholder="Message #general">
+            <button id="send-btn">Send</button>
+        </div>
     </div>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-        import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-
-        // Your specific config you provided:
-        const firebaseConfig = {
-            apiKey: "AIzaSyAu8Bx20ELdHZNAvE8LOfKaECKicUBXlkM",
-            authDomain: "my-discordclone.firebaseapp.com",
-            projectId: "my-discordclone",
-            storageBucket: "my-discordclone.firebasestorage.app",
-            messagingSenderId: "1029011462608",
-            appId: "1:1029011462608:web:a982b354e1b937734501d5",
-            measurementId: "G-FF6KFW1728"
-        };
-
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const provider = new GoogleAuthProvider();
-
-        const loginBtn = document.getElementById('loginBtn');
-        const logoutBtn = document.getElementById('logoutBtn');
-        const loginCard = document.getElementById('login-card');
-        const userProfile = document.getElementById('user-profile');
-        const welcomeMsg = document.getElementById('welcome-msg');
-
-        loginBtn.onclick = () => signInWithPopup(auth, provider).catch(err => alert("Error: " + err.message));
-        logoutBtn.onclick = () => signOut(auth);
-
-        onAuthStateChanged(auth, (user) => {
-            if (user) {
-                loginCard.style.display = 'none';
-                userProfile.style.display = 'block';
-                welcomeMsg.innerText = "Hello, " + user.displayName;
-            } else {
-                loginCard.style.display = 'block';
-                userProfile.style.display = 'none';
-            }
-        });
-    </script>
-</body>
-</html>
+        import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { getFirestore
+                
